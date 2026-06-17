@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MT Books — Payroll & Petty Cash</title>
+<link rel="icon" href="images/mt-books-logo.png?v=6" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=66">
+</head>
+<body>
+
+<!-- ══ LOGIN PAGE ══════════════════════════════════════════════════════════ -->
+<div id="login-page" class="login-bg">
+  <div class="login-orb login-orb-1"></div>
+  <div class="login-orb login-orb-2"></div>
+
+  <div class="login-card">
+    <div class="login-logo-area">
+      <div class="login-logo-slot">
+        <img id="brand-logo-login" src="images/mt-books-logo.png?v=6" alt="Company logo" class="brand-logo brand-logo-login">
+      </div>
+      <div class="login-app-name">Payroll & Petty Cash</div>
+      <div class="login-company-name" id="login-company-subtitle">Accounting & Finance</div>
+    </div>
+
+    <div class="login-divider"></div>
+
+    <div id="login-error" class="login-error" style="display:none"></div>
+
+    <div class="login-field">
+      <label>USERNAME</label>
+      <input type="text" id="login-username" placeholder="Enter your username" autocomplete="username">
+    </div>
+    <div class="login-field">
+      <label>PASSWORD</label>
+      <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="login-btn" id="login-btn" onclick="doLogin()">Sign In →</button>
+
+    <div class="login-hint">
+      <strong>Default:</strong>&nbsp;
+      admin / admin123 &nbsp;|&nbsp; manager / mgr123 &nbsp;|&nbsp; cashier / cash123 &nbsp;|&nbsp; viewer / view123
+    </div>
+
+    <!-- Developer footer -->
+    <div class="login-dev-footer">
+      <div class="login-dev-label">Developed by</div>
+      <div class="login-dev-row">
+        <svg width="34" height="28" viewBox="0 0 56 48" fill="none">
+          <polygon points="0,48 0,0 28,24 56,0 56,48 44,48 44,20 28,36 12,20 12,48" fill="#1a3a9e"/>
+          <path d="M10 38 Q28 18 46 38" stroke="#F5C518" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path d="M16 44 Q28 30 40 44" stroke="#F5C518" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="login-dev-name">MeleTech<span>CONSULTANCY</span></div>
+      </div>
+      <div class="login-version">MT Books v1.0 &nbsp;·&nbsp; 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN APP ═════════════════════════════════════════════════════════════ -->
+<div id="app-page" style="display:none">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo-slot">
+        <img id="brand-logo-topbar" src="images/mt-books-logo.png?v=6" alt="Company logo" class="brand-logo brand-logo-topbar">
+      </div>
+      <div class="topbar-titles">
+        <div class="topbar-app">Payroll & Petty Cash</div>
+        <div class="topbar-company" id="topbar-company">MT Books · Accounting & Finance</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-badge float-badge">Float: <strong id="hdr-float">VT –</strong></div>
+      <div class="topbar-badge cash-badge">Cash: <strong id="hdr-cash">VT –</strong></div>
+      <div class="conn-dot" id="conn-dot" title="Server connection"></div>
+      <div class="user-info">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="hdr-user">–</span>
+        <span class="role-badge" id="hdr-role">–</span>
+      </div>
+      <a class="btn-logout" href="#" onclick="doLogout()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </a>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <div class="app-orb app-orb-1"></div>
+    <div class="app-orb app-orb-2"></div>
+    <aside class="sidebar">
+      <div class="sidebar-label">Navigation</div>
+      <nav class="nav" id="sidebar-nav"></nav>
+    </aside>
+
+    <main class="main-content">
+  <div class="content">
+
+    <!-- MT BOOKS PAYROLL & HR (embedded) -->
+    <div id="pane-wm-app" style="display:none" class="wm-pane-wrap">
+      <div id="wm-loading" class="wm-loading" aria-live="polite">
+        <div class="wm-loading-inner">
+          <div class="wm-loading-spinner"></div>
+          <p>Loading Payroll &amp; HR...</p>
+          <span class="wm-loading-hint">Fetching staff, payslips, and timesheets</span>
+        </div>
+      </div>
+      <iframe id="wm-iframe" class="wm-iframe" title="Payroll & HR Management"></iframe>
+    </div>
+
+    <!-- PETTY CASH DASHBOARD -->
+    <div id="pane-dashboard" style="display:none">
+      <div class="metrics-grid">
+        <div class="metric metric-float"><div class="metric-label">Petty Cash Float</div><div class="metric-val" id="m-float">–</div><div class="metric-sub">Authorised total</div></div>
+        <div class="metric metric-cash"><div class="metric-label">Cash on Hand</div><div class="metric-val" id="m-cash">–</div><div class="metric-sub">In lockbox</div></div>
+        <div class="metric metric-spent"><div class="metric-label">Spent This Month</div><div class="metric-val" id="m-spent">–</div><div class="metric-sub" id="m-spent-sub">–</div></div>
+        <div class="metric metric-used"><div class="metric-label">Float Used</div><div class="metric-val" id="m-pct">–</div><div class="progress-bar"><div class="progress-fill" id="m-prog" style="width:0%"></div></div></div>
+      </div>
+      <div class="two-col">
+        <div class="card"><div class="card-title">Spending by Category</div><div id="cat-chart"><div class="empty">Loading...</div></div></div>
+        <div class="card"><div class="card-title">Recent Transactions</div><div id="recent-list"><div class="empty">Loading...</div></div></div>
+      </div>
+      <div class="card"><div class="card-title">Reconciliation Status</div><div id="recon-status"><div class="empty">Loading...</div></div></div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="pane-register" style="display:none">
+      <div class="section-header">
+        <span class="section-title">Petty Cash Register</span>
+        <div style="display:flex;gap:8px">
+          <button class="btn editor-only" onclick="openReplenish()">+ Replenish Float</button>
+          <button class="btn btn-primary editor-only" onclick="openVoucher()">+ New Transaction</button>
+          <a class="btn" id="export-btn" href="/api/export/vouchers" target="_blank">↓ Export CSV</a>
+        </div>
+      </div>
+      <div class="card table-card">
+        <table>
+          <thead><tr><th>Date</th><th>Voucher #</th><th>Description</th><th>Category</th><th>Cash Out</th><th>Cash In</th><th>Balance</th></tr></thead>
+          <tbody id="register-tbody"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VOUCHERS -->
+    <div id="pane-vouchers" style="display:none">
+      <div class="section-header">
+        <span class="section-title">Voucher Log</span>
+        <button class="btn btn-primary editor-only" onclick="openVoucher()">+ New Voucher</button>
+      </div>
+      <div class="card table-card">
+        <table>
+          <thead><tr><th>Voucher #</th><th>Date</th><th>Payee</th><th>Dept</th><th>Description</th><th>Amount (VT)</th><th>Approved By</th><th>Receipt</th><th>Status</th><th class="editor-only"></th></tr></thead>
+          <tbody id="voucher-tbody"><tr><td colspan="10" class="empty">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MONTHLY SUMMARY -->
+    <div id="pane-summary" style="display:none">
+      <div class="section-header">
+        <span class="section-title">Monthly Summary</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="summary-month" onchange="renderSummary()" class="select-sm">
+            <option value="">All months</option>
+          </select>
+          <button class="btn manager-only" onclick="openReconcile()">Reconcile Month</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card"><div class="card-title">By Category</div><div id="summary-cat"><div class="empty">Loading...</div></div></div>
+        <div class="card"><div class="card-title">Reconciliation</div><div id="summary-recon"><div class="empty">Loading...</div></div></div>
+      </div>
+      <div class="card"><div class="card-title">Expense Breakdown</div><div id="summary-bars"><div class="empty">Loading...</div></div></div>
+    </div>
+
+    <!-- USERS (admin only) -->
+    <div id="pane-users" style="display:none">
+      <div class="section-header">
+        <span class="section-title">User Management</span>
+        <button class="btn btn-primary" onclick="openAddUser()">+ Add User</button>
+      </div>
+      <div class="card table-card">
+        <table>
+          <thead><tr><th>Username</th><th>Full Name</th><th>Role</th><th>Email</th><th>Created</th><th></th></tr></thead>
+          <tbody id="users-tbody"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="pane-settings" style="display:none">
+      <div class="section-header"><span class="section-title">Settings</span></div>
+      <div class="settings-stack">
+      <div class="card settings-card">
+        <div class="card-title">Float Configuration</div>
+        <div class="form-row">
+          <div class="form-group"><label>Petty Cash Float (VUV)</label><input type="number" id="cfg-float" placeholder="e.g. 50000"></div>
+          <div class="form-group"><label>Business Name</label><input type="text" id="cfg-biz" placeholder="e.g. MT Books"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Custodian Name</label><input type="text" id="cfg-custodian" placeholder="e.g. Maria Joe"></div>
+          <div class="form-group"><label>Custodian Email</label><input type="email" id="cfg-email" placeholder="e.g. maria@example.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Supervisor Approval Limit (VT)</label><input type="number" id="cfg-limit-super" placeholder="e.g. 2000"></div>
+          <div class="form-group"><label>Manager Approval Limit (VT)</label><input type="number" id="cfg-limit-mgr" placeholder="e.g. 10000"></div>
+        </div>
+        <div class="settings-actions">
+          <button class="btn btn-primary manager-only" onclick="saveSettings()">Save Settings</button>
+          <span id="settings-ok" class="settings-ok" style="display:none">✓ Saved successfully</span>
+        </div>
+      </div>
+
+      <div class="card settings-card">
+        <div class="card-title">Expense Categories</div>
+        <table><thead><tr><th>Code</th><th>Category</th><th>Description</th></tr></thead>
+          <tbody id="cat-table-body"><tr><td colspan="3" class="empty">Loading...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="card settings-card">
+        <div class="card-title">System Information</div>
+        <table>
+          <tr><td>API Health</td><td id="api-health"><span class="badge badge-gray">Checking...</span></td></tr>
+          <tr><td>Database</td><td><code>db/petty_cash.bin</code></td></tr>
+          <tr><td>Backend</td><td><code>Node.js + Express + sql.js</code></td></tr>
+          <tr><td>Developer</td><td>MeleTech Consultancy</td></tr>
+          <tr><td>Version</td><td>v1.0 — 2026</td></tr>
+        </table>
+      </div>
+
+      <div class="card settings-card">
+        <div class="card-title">Custodian Responsibilities</div>
+        <ul class="resp-list">
+          <li>Keep cash in a locked box at all times</li>
+          <li>Issue vouchers before cash is paid out</li>
+          <li>Collect receipts within 24–48 hours of each transaction</li>
+          <li>Update the register immediately after each transaction</li>
+          <li>Reconcile the fund weekly or monthly</li>
+          <li>Report any discrepancies to management immediately</li>
+        </ul>
+      </div>
+      </div><!-- /settings-stack -->
+    </div>
+
+  </div><!-- /content -->
+    </main>
+  </div><!-- /app-layout -->
+</div><!-- /app-page -->
+
+<!-- ══ MODALS ═══════════════════════════════════════════════════════════════ -->
+
+<!-- Voucher Modal -->
+<div class="modal-overlay" id="modal-voucher" onclick="if(event.target===this)closeModal('modal-voucher')">
+  <div class="modal modal-wide">
+    <div class="modal-hdr"><h3>New Petty Cash Voucher</h3><button type="button" class="modal-x" onclick="closeModal('modal-voucher')" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+    <div class="form-row">
+      <div class="form-group"><label>Date</label><input type="date" id="f-date"></div>
+      <div class="form-group"><label>Voucher # (auto)</label><input type="text" id="f-vno" readonly class="readonly"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Payee / Employee</label><input type="text" id="f-payee" placeholder="Full name"></div>
+      <div class="form-group"><label>Department</label><input type="text" id="f-dept" placeholder="e.g. Admin"></div>
+    </div>
+    <div class="form-row full">
+      <div class="form-group"><label>Purpose / Description</label><input type="text" id="f-desc" placeholder="e.g. Office stationery purchase"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Category</label><select id="f-cat"></select></div>
+      <div class="form-group"><label>Amount (VUV)</label><input type="number" id="f-amount" placeholder="e.g. 1500" min="1" oninput="checkApproval()"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Approved By</label><input type="text" id="f-approver" placeholder="Manager / Supervisor name"></div>
+      <div class="form-group"><label>Receipt Attached?</label><select id="f-receipt"><option value="Yes">Yes</option><option value="Pending">Pending</option><option value="No">No</option></select></div>
+    </div>
+    <div id="approval-notice" class="approval-notice" style="display:none"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-voucher')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveVoucher()">Save Voucher</button>
+    </div>
+  </div>
+</div>
+
+<!-- Replenish Modal -->
+<div class="modal-overlay" id="modal-replenish" onclick="if(event.target===this)closeModal('modal-replenish')">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Replenish Float</h3><button type="button" class="modal-x" onclick="closeModal('modal-replenish')" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+    <div class="form-row">
+      <div class="form-group"><label>Date</label><input type="date" id="r-date"></div>
+      <div class="form-group"><label>Amount Received (VUV)</label><input type="number" id="r-amount" placeholder="e.g. 25000" min="1"></div>
+    </div>
+    <div class="form-row full">
+      <div class="form-group"><label>Reference / Notes</label><input type="text" id="r-notes" placeholder="e.g. Monthly float top-up from accounts"></div>
+    </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-replenish')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveReplenish()">Record Replenishment</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add User Modal -->
+<div class="modal-overlay" id="modal-user" onclick="if(event.target===this)closeModal('modal-user')">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Add User</h3><button type="button" class="modal-x" onclick="closeModal('modal-user')" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+    <div class="form-row">
+      <div class="form-group"><label>Username</label><input type="text" id="u-username" placeholder="e.g. jsmith"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="u-password" placeholder="Minimum 6 characters"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Full Name</label><input type="text" id="u-fullname" placeholder="e.g. John Smith"></div>
+      <div class="form-group"><label>Role</label>
+        <select id="u-role">
+          <option value="cashier">Cashier</option>
+          <option value="manager">Manager</option>
+          <option value="viewer">Viewer</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row full">
+      <div class="form-group"><label>Email (optional)</label><input type="email" id="u-email" placeholder="e.g. john@triplekk.com"></div>
+    </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-user')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveUser()">Add User</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reconcile Modal -->
+<div class="modal-overlay" id="modal-reconcile" onclick="if(event.target===this)closeModal('modal-reconcile')">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Monthly Reconciliation</h3><button type="button" class="modal-x" onclick="closeModal('modal-reconcile')" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+    <div class="form-row">
+      <div class="form-group"><label>Period (YYYY-MM)</label><input type="month" id="rec-period"></div>
+    </div>
+    <div class="form-row full">
+      <div class="form-group"><label>Notes</label><input type="text" id="rec-notes" placeholder="Optional notes"></div>
+    </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-reconcile')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveReconcile()">Save Reconciliation</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast" class="toast"></div>
+
+<script src="wm-nav.js?v=3"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>

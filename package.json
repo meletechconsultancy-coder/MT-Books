@@ -1,0 +1,23 @@
+{
+  "name": "triple-k-petty-cash",
+  "version": "1.0.0",
+  "description": "MT Books — Payroll, HR & Petty Cash Management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "node-fetch": "^2.7.0",
+    "node-machine-id": "^1.1.12",
+    "sql.js": "^1.11.0",
+    "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0"
+  }
+}
